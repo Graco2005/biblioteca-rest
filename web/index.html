@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="app">
+        <header class="header">
+            <div>
+                <h1>Biblioteca</h1>
+                <p class="subtitle">Gestão de livros (API REST), usuários e empréstimos</p>
+            </div>
+            <div class="api-config">
+                <label for="api-url">API do Catálogo</label>
+                <div class="api-input-group">
+                    <input id="api-url" type="url" placeholder="http://127.0.0.1:8081">
+                    <button id="btn-salvar-api" type="button" class="btn btn-secondary">Aplicar</button>
+                </div>
+            </div>
+        </header>
+
+        <nav class="tabs" role="tablist" aria-label="Cadastros">
+            <button class="tab active" role="tab" aria-selected="true" data-tab="livros">Livros</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="usuarios">Usuários</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="emprestimos">Empréstimos</button>
+        </nav>
+
+        <section class="card">
+            <div class="toolbar">
+                <form id="form-novo" class="novo-form">
+                    <input id="input-novo" type="text" placeholder="Nome do livro..." autocomplete="off">
+                    <button id="btn-novo" type="submit" class="btn btn-primary">Novo</button>
+                </form>
+                <button id="btn-recarregar" type="button" class="btn btn-secondary">Recarregar</button>
+            </div>
+
+            <div id="status" class="status" role="status">Carregando...</div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="col-id">ID</th>
+                            <th id="col-texto">Nome</th>
+                            <th class="col-acoes">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-corpo"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
