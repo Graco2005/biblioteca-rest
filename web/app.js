@@ -3,7 +3,12 @@ const STORAGE_API_KEY = "biblioteca.apiUrl";
 function getDefaultApiUrl() {
     const saved = localStorage.getItem(STORAGE_API_KEY);
     if (saved) return saved;
-    if (window.location.port === "8081") return window.location.origin;
+    if (window.location.port === "8081" || window.location.hostname.endsWith(".onrender.com")) {
+        return window.location.origin;
+    }
+    if (window.location.hostname.endsWith(".github.io")) {
+        return "https://biblioteca-rest-ohhu.onrender.com";
+    }
     return "http://127.0.0.1:8081";
 }
 
